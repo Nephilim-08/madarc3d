@@ -1,0 +1,5 @@
+This application is licensed under the GNU Affero General Public License, version 3 or (at your option) any later version.
+
+Full license text: https://www.gnu.org/licenses/agpl-3.0.txt
+
+This notice applies only to the standalone slicer application in this directory. It does not relicense the separately maintained main MadaRC3D website files.
