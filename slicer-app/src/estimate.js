@@ -38,8 +38,8 @@ function toBinarySTL(model) {
   for(let t=0;t<triangles;t++){const i=t*9,o=84+t*50,a=[modelPos[i]+dx,modelPos[i+1]+dy,modelPos[i+2]+dz],b=[modelPos[i+3]+dx,modelPos[i+4]+dy,modelPos[i+5]+dz],c=[modelPos[i+6]+dx,modelPos[i+7]+dy,modelPos[i+8]+dz],u=b.map((v,j)=>v-a[j]),v=c.map((x,j)=>x-a[j]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n)||1;n.forEach((x,j)=>view.setFloat32(o+j*4,x/len,true));[...a,...b,...c].forEach((x,j)=>view.setFloat32(o+12+j*4,x,true))}
   return new Uint8Array(view.buffer)
 }
-export function makeEstimator() {
-  const client=createSlicerClient()
+export function makeEstimator(makeWorker) {
+  const client=createSlicerClient(makeWorker?.())
   return { warmup:()=>client.warmup(), async slice(model,settings,onProgress) {
     const r=await client.slice(toBinarySTL(model),deriveKernelParams(settings),{onProgress})
     if(r.error) throw new Error(r.error)
