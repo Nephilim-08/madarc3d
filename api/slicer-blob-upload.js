@@ -9,7 +9,7 @@ function cors(req, res) {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   }
-  return !allowed || origin === allowed
+  return Boolean(allowed && origin === allowed)
 }
 
 export default async function handler(req, res) {
