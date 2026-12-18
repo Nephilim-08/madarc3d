@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<title>Taratasy ho anao</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1628">
+<meta name="description" content="Taratasy mamy sy fehezam-boninkazo ho anao.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2b1628; --bg2:#3d1d36; --paper:#fbf1f1; --ink:#4a2433; --wax:#a3182f; --wax2:#7c0f22; --env:#e9cfd0; --env2:#d9b6b9; --hint:#e7c9cf;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]){color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d0f1b;--bg2:#331630}}
+:root[data-theme="dark"]{--bg:#1d0f1b;--bg2:#331630}
+html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,var(--bg2),var(--bg) 70%);background-color:var(--bg);color:var(--hint);font-family:"Cormorant Garamond",Georgia,serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:560px;text-align:center}
+.hint{font-size:1.25rem;font-style:italic;margin:0 0 28px;letter-spacing:.02em}
+.env{position:relative;width:min(320px,86vw);aspect-ratio:3/2;margin:0 auto;cursor:pointer;border:0;background:none;padding:0;display:block;transition:opacity .6s,transform .6s}
+.env:focus-visible{outline:3px solid var(--hint);outline-offset:8px;border-radius:6px}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,var(--env),var(--env2));border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.env .fold{position:absolute;inset:0;border-radius:6px;background:var(--env2);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);opacity:.55}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#f1dcdc,var(--env));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.env.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--wax),var(--wax2));box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#f6c9d1;font-size:30px;z-index:2;transition:opacity .3s,transform .3s}
+.env.open .seal{opacity:0;transform:scale(.6)}
+.env.gone{opacity:0;transform:translateY(40px);pointer-events:none;position:absolute;left:-9999px}
+.letter{display:none;background:var(--paper);color:var(--ink);border-radius:4px;padding:40px 30px 36px;box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:left;background-image:repeating-linear-gradient(transparent 0 35px,rgba(163,24,47,.08) 35px 36px);background-position:0 58px}
+.letter.show{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+.letter h1{font-family:"Parisienne","Cormorant Garamond",cursive;font-weight:400;font-size:2.4rem;margin:0 0 18px;color:var(--wax)}
+.letter p{font-size:1.3rem;line-height:36px;margin:0 0 30px}
+.letter .sign{font-family:"Parisienne",cursive;font-size:2rem;line-height:1.2;text-align:right;color:var(--wax);margin:0}
+.again{margin-top:22px;background:none;border:1px solid var(--hint);color:var(--hint);font:inherit;font-size:1.1rem;padding:8px 20px;border-radius:999px;cursor:pointer;display:none}
+.again.show{display:inline-block}
+.again:focus-visible{outline:3px solid var(--hint);outline-offset:3px}
+.next{display:block;margin:30px 0 0 auto;background:var(--wax);color:#fde4ea;border:0;border-radius:999px;font:inherit;font-size:1.15rem;padding:10px 22px;cursor:pointer;box-shadow:0 6px 16px rgba(163,24,47,.35);opacity:0;pointer-events:none;transition:opacity 1s}
+.next:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.next.on{opacity:1;pointer-events:auto}
+.w{opacity:0;animation:wordin .8s ease forwards}
+@keyframes wordin{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
+.ht{position:absolute;top:-30px;line-height:1;opacity:.7;animation:fallh linear forwards}
+@keyframes fallh{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--sx),calc(100vh + 60px)) rotate(var(--r))}}
+.bq{display:none}.bq.show{display:block}
+.bq svg{width:min(380px,90vw);height:auto;display:block;margin:0 auto;overflow:visible}
+.bq-title{font-family:Parisienne,cursive;font-weight:400;font-size:2.3rem;margin:14px 0 6px;color:#ffd6de}
+.bq-text{font-size:1.35rem;line-height:1.5;margin:0 0 12px;font-style:italic}
+.bq-title,.bq-text,.back{opacity:0;animation:fadein 1.6s ease forwards}
+.bq-title{animation-delay:2.4s}.bq-text{animation-delay:3.4s}.bq-promise{animation-delay:4.8s;color:#ffd6de}.back{animation-delay:6.2s}
+@keyframes fadein{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes show{to{opacity:1}}
+.stem{fill:none;stroke:#59a96a;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.leaf{fill:#3f8f50;opacity:0;animation:show 1s ease forwards}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 1.1s cubic-bezier(.2,1.5,.4,1) both,sway 5s ease-in-out 3s infinite alternate}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.glow{animation:pulse 4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.5}to{opacity:1}}
+.sp{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.pt{position:absolute;top:-24px;border-radius:150% 0 150% 0;opacity:.85;animation:fall linear forwards}
+@keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--sx),calc(100vh + 48px)) rotate(540deg)}}
+.pt.b{animation:burst .9s ease-out forwards}
+@keyframes burst{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(.4);opacity:0}}
+@media(max-width:420px){.letter{padding:30px 22px}.letter p{font-size:1.18rem;line-height:1.75}.letter h1{font-size:2.15rem}.hint{font-size:1.12rem}}
+@media(prefers-reduced-motion:reduce){.env,.env .flap,.seal{transition:none}.letter.show{animation:none}.bq-title,.bq-text,.back{opacity:1;animation:none}.stem{stroke-dashoffset:0;animation:none}.bloom,.glow,.sp{animation:none}.leaf{opacity:1;animation:none}.w{opacity:1;animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="hint" id="hint">Nanoratra zavatra ho anao aho. Tendreo ny tombo-kase hanokafana azy.</p>
+  <button class="env" id="env" aria-label="Sokafy ny valopy">
+    <span class="body"></span><span class="fold"></span><span class="flap"></span><span class="seal" aria-hidden="true">♥</span>
+  </button>
+  <article class="letter" id="letter" aria-live="polite">
+    <h1>Tantehe,</h1>
+    <p>Efa ela izay no niarahantsika. Efa ela koa no nitambarantsika ho iray ary niaraka nizara ny fiainana.</p>
+    <p>Tsy haiko raha tsikaritrao fa indraindray mijery anao fotsiny aho, tsy miteny, satria ampy ny fijery hilazako ny rehetra.</p>
+    <p>Midobodoboka be ny foko rehefa eo anilanao, ary tsapako tokoa fa tena tiako ianao. Sambatra aho satria nahazo anao.</p>
+    <p>Matetika anefa, toa mampitomany anao aho, ary tsapako fa feno alahelo ianao indraindray noho ny amiko. Mangataka famela-keloka aho.</p>
+    <p>Noho izany, havaoziko avokoa ireny tsy nety ireny, ary hiezaka ho tsara kokoa ho anao isan’andro aho.</p>
+    <p class="sign">Ho anao mandrakizay ♥</p>
+    <button class="next" id="next">Mbola misy fanomezana ho anao ♥</button>
+  </article>
+  <button class="again" id="again">Hamaky indray ny taratasy</button>
+  <section class="bq" id="bouquet" aria-live="polite">
+    <svg id="bq-svg" viewBox="0 0 320 380" role="img" aria-label="Fehezam-boninkazo mamelana"></svg>
+    <h2 class="bq-title">Voninkazo tsy mba maty</h2>
+    <p class="bq-text">Ity ny fehezam-boninkazo tsy mba ho malazo mandrakizay.<br>Ho an’ilay tiako indrindra.</p>
+    <p class="bq-text bq-promise">Ary rehefa tonga ny Saint-Valentin 2027,<br>fehezam-boninkazo tena izy no homeko anao. ♥</p>
+    <button class="again show back" id="back">Hiverina amin’ny taratasy</button>
+  </section>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+</main>
+<script>
+(function(){
+  var env=document.getElementById('env'),letter=document.getElementById('letter'),hint=document.getElementById('hint'),again=document.getElementById('again');
+  var bq=document.getElementById('bouquet'),svg=document.getElementById('bq-svg'),pet=document.getElementById('petals'),nextB=document.getElementById('next'),back=document.getElementById('back'),timer=null,tt=null,heartT=null;
+  var NS='http://www.w3.org/2000/svg',COL=['#f48fb1','#e53950','#b58be6','#ffc83d','#ff8a65','#ffffff','#ffb199'];
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function petal(g,r,n,rot,fill){for(var i=0;i<n;i++)el('ellipse',{cx:0,cy:-r*.55,rx:r*.36,ry:r*.58,fill:fill,transform:'rotate('+(rot+i*360/n)+')'},g)}
+  function drop(x,y,c,burstMode){
+    var s=document.createElement('span'),z=9+Math.random()*10;
+    s.className='pt'+(burstMode?' b':'');s.style.width=z+'px';s.style.height=(z*1.3)+'px';s.style.background=c;
+    if(burstMode){var a=Math.random()*6.28,r=60+Math.random()*90;s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px')}
+    else{s.style.left=Math.random()*100+'vw';s.style.setProperty('--sx',(Math.random()*120-60)+'px');s.style.animationDuration=(7+Math.random()*6)+'s'}
+    pet.appendChild(s);s.addEventListener('animationend',function(){s.remove()});
+  }
+  function burst(x,y,c){if(calm)return;for(var i=0;i<12;i++)drop(x,y,c,true)}
+  var F=[[160,92,27,'#f48fb1','#ffd1e0','#ffcf4a'],[92,140,22,'#e53950','#ff9aa8','#ffd36a'],[228,140,22,'#9b6bd6','#d9c1f5','#ffe27a'],[58,214,19,'#ffc83d','#fff0a8','#d9780a'],[262,214,19,'#ff7b5c','#ffd0bd','#ffe27a'],[124,188,20,'#ffffff','#ffe3ec','#ffb300'],[196,188,20,'#ffa58c','#ffe1d6','#c0392b']];
+  function build(){
+    svg.innerHTML='';
+    var d=el('defs',{},svg),g=el('radialGradient',{id:'gl'},d),i,f;
+    el('stop',{offset:'0','stop-color':'#ff9bb5','stop-opacity':'.55'},g);el('stop',{offset:'1','stop-color':'#ff9bb5','stop-opacity':'0'},g);
+    el('circle',{cx:160,cy:170,r:170,fill:'url(#gl)',class:'glow'},svg);
+    for(i=0;i<F.length;i++){f=F[i];el('path',{d:'M160 322 Q'+(160+(f[0]-160)*.25)+' 250 '+f[0]+' '+(f[1]+f[2]*.6),class:'stem',pathLength:1,style:'animation-delay:'+(i*.18)+'s'},svg)}
+    [[128,262,-35],[194,262,35],[100,238,-60],[222,238,60],[148,226,-20],[176,226,20]].forEach(function(l,k){el('ellipse',{cx:l[0],cy:l[1],rx:7,ry:17,class:'leaf',transform:'rotate('+l[2]+' '+l[0]+' '+l[1]+')',style:'animation-delay:'+(1+k*.12)+'s'},svg)});
+    F.forEach(function(f,i){
+      var o=el('g',{transform:'translate('+f[0]+' '+f[1]+')'},svg),b=el('g',{class:'bloom',style:'animation-delay:'+(i*.2+.9)+'s'},o);
+      petal(b,f[2],8,0,f[3]);petal(b,f[2]*.7,8,22,f[4]);el('circle',{r:f[2]*.3,fill:f[5]},b);
+      o.style.cursor='pointer';o.addEventListener('click',function(e){burst(e.clientX,e.clientY,f[3])});
+    });
+    el('path',{d:'M86 284 L234 284 L180 374 L140 374 Z',fill:'#f4d9df'},svg);
+    el('path',{d:'M86 284 L234 284 L160 344 Z',fill:'#e6b3c0'},svg);
+    var t=el('text',{x:160,y:352,'text-anchor':'middle','font-size':26,fill:'#a3182f'},svg);t.textContent='♥';
+    for(i=0;i<9;i++)el('circle',{cx:20+Math.random()*280,cy:20+Math.random()*230,r:1.5+Math.random()*2,class:'sp',style:'animation-delay:'+(2+Math.random()*3)+'s'},svg);
+  }
+  function typeLetter(fast){
+    var n=0;clearTimeout(tt);nextB.classList.remove('on');
+    letter.querySelectorAll('h1,p').forEach(function(p){
+      if(!p.dataset.t)p.dataset.t=p.textContent;
+      p.textContent='';
+      p.dataset.t.split(' ').forEach(function(w,i,a){
+        var s=document.createElement('span');s.className='w';s.textContent=w+(i<a.length-1?' ':'');
+        s.style.animationDelay=fast?'0s':(.5+n*.11)+'s';if(fast)s.style.animationDuration='.01s';n++;p.appendChild(s);
+      });
+    });
+    tt=setTimeout(function(){nextB.classList.add('on')},fast?0:n*110+1500);
+  }
+  function heart(){
+    var s=document.createElement('span'),c=['#ff8fa8','#ff5c7a','#ffc2d1','#f06292','#ffd6de'];
+    s.className='ht';s.textContent='♥';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*16)+'px';s.style.color=c[Math.floor(Math.random()*c.length)];
+    s.style.setProperty('--sx',(Math.random()*100-50)+'px');s.style.setProperty('--r',(Math.random()*50-25)+'deg');s.style.animationDuration=(8+Math.random()*7)+'s';
+    pet.appendChild(s);s.addEventListener('animationend',function(){s.remove()});
+  }
+  function startHearts(){if(calm)return;clearInterval(heartT);heartT=setInterval(heart,420)}
+  env.addEventListener('click',function(){
+    env.classList.add('open');
+    setTimeout(function(){env.classList.add('gone');hint.style.display='none';letter.classList.add('show');again.classList.add('show');typeLetter(false);letter.scrollIntoView({behavior:'smooth',block:'start'});},800);
+  });
+  again.addEventListener('click',function(){
+    letter.classList.remove('show');again.classList.remove('show');env.classList.remove('open','gone');hint.style.display='';
+    window.scrollTo({top:0,behavior:'smooth'});startHearts();
+  });
+  nextB.addEventListener('click',function(){
+    letter.classList.remove('show');again.classList.remove('show');bq.classList.add('show');clearInterval(heartT);pet.innerHTML='';build();window.scrollTo({top:0,behavior:'smooth'});
+    if(!calm){clearInterval(timer);timer=setInterval(function(){drop(0,0,COL[Math.floor(Math.random()*COL.length)])},650);}
+  });
+  back.addEventListener('click',function(){
+    bq.classList.remove('show');clearInterval(timer);pet.innerHTML='';letter.classList.add('show');again.classList.add('show');typeLetter(true);startHearts();
+  });
+  startHearts();
+})();
+</script>
+</body>
+</html>
