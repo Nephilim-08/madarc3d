@@ -47,6 +47,13 @@ export default async function middleware(request) {
           }
           return Response.redirect(new URL('/soeur/', request.url), 302);
         }
+
+        if (active && data.role === 'famille') {
+          if (path === '/api/logout' || path === '/famille' || path.startsWith('/famille/')) {
+            return next();
+          }
+          return Response.redirect(new URL('/famille/', request.url), 302);
+        }
       }
     }
   } catch (error) {
