@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","proxy":{"entrypoint":"middleware.js","matcher":["/","/index.html","/noel/:path*","/soeur/:path*","/api/logout"]}}
+{"$schema":"https://openapi.vercel.sh/vercel.json","proxy":{"entrypoint":"middleware.js","matcher":["/","/index.html","/noel/:path*","/soeur/:path*","/famille/:path*","/api/logout"]}}
