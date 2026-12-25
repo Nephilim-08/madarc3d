@@ -1,0 +1,5 @@
+import { NextResponse } from 'next/server';
+const enc=new TextEncoder();
+function dec(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
+export async function middleware(req){const path=req.nextUrl.pathname;if(path==='/acces.html'||path==='/api/login')return NextResponse.next();try{const token=req.cookies.get('taratasy_session')?.value;if(token&&process.env.SESSION_SECRET){const p=token.split('.');if(p.length===3){const k=await crypto.subtle.importKey('raw',enc.encode(process.env.SESSION_SECRET),{name:'HMAC',hash:'SHA-256'},false,['verify']);const valid=await crypto.subtle.verify('HMAC',k,dec(p[2]),enc.encode(p[0]+'.'+p[1]));const data=JSON.parse(new TextDecoder().decode(dec(p[1])));if(valid&&data.role==='admin'&&data.exp>Math.floor(Date.now()/1000))return NextResponse.next()}}}catch(e){}return NextResponse.redirect(new URL('/acces.html',req.url))}
+export const config={matcher:['/((?!_next/static|_next/image|favicon.ico).*)']};
