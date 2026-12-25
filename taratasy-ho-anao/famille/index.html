@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#281a32">
+<title>Ho an'ny fianakaviako ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 18%,#65415d,#281a32 70%,#17121f);color:#fff0ec;font-family:'Cormorant Garamond',Georgia,serif;display:grid;place-items:center;padding:30px 16px}
+main{width:min(100%,680px);text-align:center;position:relative;z-index:1}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.95rem;color:#f0d0ac}
+.title{font:clamp(3rem,11vw,5rem) Parisienne,cursive;color:#ffe0df;margin:12px 0;text-shadow:0 4px 24px #e7b86a55}
+.intro{font-size:1.35rem;color:#f4dfdf;margin:0 0 22px}
+.gift-wrap{width:min(75vw,270px);aspect-ratio:1;margin:0 auto 14px;display:grid;place-items:center;filter:drop-shadow(0 22px 24px #0008)}
+.gift{position:relative;width:78%;height:66%;border:0;background:none;cursor:pointer;padding:0;transition:transform .35s}
+.gift:hover{transform:translateY(-5px)}
+.box{position:absolute;left:5%;right:5%;bottom:0;height:70%;border-radius:8px 8px 15px 15px;background:linear-gradient(110deg,#783c70,#bd668e 52%,#79345f);box-shadow:inset -12px 0 20px #401b3d66}
+.lid{position:absolute;left:0;right:0;top:19%;height:22%;border-radius:8px;background:linear-gradient(110deg,#9b5686,#e09ab0 50%,#87406d);z-index:2;transform-origin:50% 100%;transition:transform 1s}
+.ribbon-v{position:absolute;z-index:3;top:19%;bottom:0;left:42%;width:16%;background:linear-gradient(90deg,#d5a65f,#ffe7ad,#bd8734)}
+.ribbon-h{position:absolute;z-index:4;left:5%;right:5%;top:48%;height:14%;background:linear-gradient(#ffe7ad,#c18b39)}
+.bow{position:absolute;z-index:5;left:50%;top:2%;width:75px;height:55px;transform:translateX(-50%)}
+.bow:before,.bow:after{content:"";position:absolute;width:38px;height:28px;border:9px solid #f2d38e;border-radius:70% 70% 15% 70%;top:12px}
+.bow:before{right:35px;transform:rotate(25deg)}
+.bow:after{left:35px;transform:scaleX(-1) rotate(25deg)}
+.gift.open .lid{transform:translateY(-65px) rotate(-16deg)}
+.gift.open .bow{animation:away .8s forwards}
+@keyframes away{to{transform:translate(-50%,-90px) rotate(20deg);opacity:0}}
+.tap{font-size:1.25rem;color:#f7e6e6;margin:0 0 20px}
+.letter{display:none;max-width:640px;margin:24px auto 0;padding:34px clamp(22px,6vw,48px);border:1px solid #d8b87988;border-radius:20px;background:linear-gradient(145deg,#fff5ee,#f0dfd6);color:#493128;box-shadow:0 20px 60px #0007;text-align:center}
+.letter.show{display:block;animation:rise 1.1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.letter h2{text-align:center;font:clamp(2.5rem,8vw,3.4rem) Parisienne,cursive;color:#963d69;margin:0 0 22px}
+.poem{font-size:clamp(1.4rem,4.8vw,1.7rem);line-height:1.65;white-space:pre-line;margin:0;font-weight:500}
+.again,.logout{border:1px solid #e3c78e;background:#3d2c49;color:#fff3ec;border-radius:999px;padding:12px 24px;font:1.2rem 'Cormorant Garamond';cursor:pointer;margin:22px 6px 0;min-height:48px}
+.logout{border-color:#ffffff44;background:#ffffff0c}
+.hidden{display:none!important}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.heart{position:absolute;top:-35px;color:#ffc3d2;text-shadow:0 2px 10px #ff8fb866;opacity:0;animation:heartfall linear forwards}
+@keyframes heartfall{0%{transform:translate3d(0,-5vh,0) rotate(-15deg);opacity:0}10%{opacity:.8}90%{opacity:.65}100%{transform:translate3d(var(--drift),110svh,0) rotate(35deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.letter.show{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Noely 2026 · Ho an'ny fianakaviana</p>
+<h1 class="title">Ho an'ny fianakaviako</h1>
+<p class="intro">Misy hafatra kely avy ato am-poko ho anareo…</p>
+<div class="gift-wrap"><button class="gift" id="gift" aria-label="Sokafy ny fanomezana"><span class="box"></span><span class="ribbon-v"></span><span class="ribbon-h"></span><span class="lid"></span><span class="bow"></span></button></div>
+<p class="tap" id="tap">Tsindrio ilay fanomezana mba hamakiana ny hafatra ♥</p>
+<article class="letter" id="letter" aria-live="polite">
+<h2>Ho an'ny fianakaviako ♥</h2>
+<p class="poem">Faly aho manana anareo eo amin'ny fiainako. Na samy manana ny lalantsika sy ny adidintsika aza isika, dia iray foana ny fatoram-pianakaviana mampiray antsika.
+
+Mirary Krismasy sambatra ho antsika rehetra. Ho feno fifaliana, fiadanana ary fitahiana anie ny ankohonantsika.</p>
+</article>
+<button class="again hidden" id="again">Hamaky indray ♥</button>
+<button class="logout" id="logout">Hivoaka</button>
+</main>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<script>
+const gift=document.getElementById('gift'),letter=document.getElementById('letter'),tap=document.getElementById('tap'),again=document.getElementById('again'),hearts=document.getElementById('hearts');
+let opened=false;
+function fallingHeart(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.35?'♥':'♡';
+ h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*13)+'px';
+ h.style.setProperty('--drift',(Math.random()*100-50)+'px');
+ h.style.animationDuration=(8+Math.random()*8)+'s';hearts.appendChild(h);
+ h.addEventListener('animationend',()=>h.remove());
+}
+setInterval(fallingHeart,650);
+gift.addEventListener('click',()=>{if(opened)return;opened=true;gift.classList.add('open');tap.classList.add('hidden');setTimeout(()=>{letter.classList.add('show');again.classList.remove('hidden');letter.scrollIntoView({behavior:'smooth',block:'center'})},650)});
+again.addEventListener('click',()=>{letter.classList.remove('show');void letter.offsetWidth;letter.classList.add('show');letter.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('logout').addEventListener('click',async()=>{await fetch('/api/logout',{method:'POST'});location.replace('/acces.html')});
+</script>
+</body>
+</html>
