@@ -12,6 +12,7 @@ module.exports = async function (req, res) {
   const code = String(req.body?.code || '');
   const adminCode = process.env.ADMIN_CODE;
   const sisterCode = process.env.SOEUR_CODE;
+  const familyCode = process.env.FAMILLE_CODE;
   const secret = process.env.SESSION_SECRET;
   if (!adminCode || !secret) return res.status(500).end();
 
@@ -24,7 +25,8 @@ module.exports = async function (req, res) {
 
   const adminMatch = matches(code, adminCode);
   const sisterMatch = matches(code, sisterCode);
-  if (!adminMatch && !sisterMatch) {
+  const familyMatch = matches(code, familyCode);
+  if (!adminMatch && !sisterMatch && !familyMatch) {
     entry.count++;
     if (entry.count >= 5) {
       entry.count = 0;
@@ -35,8 +37,8 @@ module.exports = async function (req, res) {
   }
 
   globalThis.__loginAttempts.delete(ip);
-  const role = adminMatch ? 'admin' : 'soeur';
-  const redirect = role === 'admin' ? '/noel/' : '/soeur/';
+  const role = adminMatch ? 'admin' : sisterMatch ? 'soeur' : 'famille';
+  const redirect = role === 'admin' ? '/noel/' : role === 'soeur' ? '/soeur/' : '/famille/';
   const b64 = value => Buffer.from(value).toString('base64url');
   const payload = b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' })) + '.' +
     b64(JSON.stringify({ role, exp: Math.floor(now / 1000) + 1209600 }));
